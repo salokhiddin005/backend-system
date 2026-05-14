@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: backend-system
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
+      - key: DB_NAME
+        fromDatabase:
+          name: backend-system-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: backend-system-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: backend-system-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: backend-system-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: backend-system-db
+          property: port
+
+databases:
+  - name: backend-system-db
+    plan: free

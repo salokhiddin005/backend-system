@@ -1,0 +1,30 @@
+/* Fix: Make Authorize button always visible as a sticky banner */
+.swagger-ui .auth-wrapper {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    z-index: 99999 !important;
+    background: #1b1b1b !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+}
+
+.swagger-ui .auth-wrapper .authorize {
+    background-color: #49cc90 !important;
+    border: 2px solid #49cc90 !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    padding: 8px 20px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+}
+
+.swagger-ui .auth-wrapper .authorize:hover {
+    background-color: #3ab57a !important;
+}
+
+.swagger-ui .auth-wrapper .authorize svg {
+    fill: #fff !important;
+}
