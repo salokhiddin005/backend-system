@@ -1,0 +1,363 @@
+{
+    "info": {
+        "name": "Backend System API",
+        "description": "Custom JWT Authentication + Role-Based Access Control System.\n\nHow to use:\n1. Run 'Login' request under Authentication folder\n2. Token is saved automatically\n3. All other requests use the token automatically",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://backend-system-d3lg.onrender.com",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "item": [
+        {
+            "name": "1. Authentication",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/register/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"patronymic\": \"Johnovich\",\n    \"email\": \"john@example.com\",\n    \"password\": \"John1234!\",\n    \"password_confirm\": \"John1234!\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 201) {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', json.token);",
+                                    "    console.log('Token saved automatically!');",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login — Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/login/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"Admin1234!\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', json.token);",
+                                    "    console.log('Admin token saved automatically!');",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login — Manager",
+                    "request": {
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/login/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"manager@example.com\",\n    \"password\": \"Manager1234!\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', json.token);",
+                                    "    console.log('Manager token saved automatically!');",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login — User",
+                    "request": {
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/login/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"User1234!\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', json.token);",
+                                    "    console.log('User token saved automatically!');",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login — Guest",
+                    "request": {
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/login/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"guest@example.com\",\n    \"password\": \"Guest1234!\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var json = pm.response.json();",
+                                    "    pm.collectionVariables.set('token', json.token);",
+                                    "    console.log('Guest token saved automatically!');",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/auth/profile/"
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "PATCH",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/auth/profile/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"first_name\": \"UpdatedName\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/auth/logout/"
+                    }
+                },
+                {
+                    "name": "Delete Account (Soft Delete)",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "DELETE",
+                        "url": "{{baseUrl}}/api/auth/delete/"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Business Objects",
+            "item": [
+                {
+                    "name": "Products",
+                    "item": [
+                        {
+                            "name": "List Products",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/products/"
+                            }
+                        },
+                        {
+                            "name": "Get Product by ID",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/products/1/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Stores",
+                    "item": [
+                        {
+                            "name": "List Stores",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/stores/"
+                            }
+                        },
+                        {
+                            "name": "Get Store by ID",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/stores/1/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Orders",
+                    "item": [
+                        {
+                            "name": "List Orders",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/orders/"
+                            }
+                        },
+                        {
+                            "name": "Get Order by ID",
+                            "request": {
+                                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                                "method": "GET",
+                                "url": "{{baseUrl}}/api/orders/1/"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "3. Access Control (Admin Only)",
+            "item": [
+                {
+                    "name": "List All Roles",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/access/roles/"
+                    }
+                },
+                {
+                    "name": "List Business Elements",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/access/elements/"
+                    }
+                },
+                {
+                    "name": "List All Permission Rules",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/access/rules/"
+                    }
+                },
+                {
+                    "name": "Update Permission Rule",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "PUT",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/access/rules/16/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"role\": 4,\n    \"element\": 4,\n    \"read_permission\": true,\n    \"read_all_permission\": false,\n    \"create_permission\": false,\n    \"update_permission\": false,\n    \"update_all_permission\": false,\n    \"delete_permission\": false,\n    \"delete_all_permission\": false\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "List User Role Assignments",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/access/user-roles/"
+                    }
+                },
+                {
+                    "name": "Assign Role to User",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "POST",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "url": "{{baseUrl}}/api/access/user-roles/",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"user\": 3,\n    \"role\": 2\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Access Control Demo (show 401 and 403)",
+            "item": [
+                {
+                    "name": "No Token → 401",
+                    "request": {
+                        "auth": {"type": "noauth"},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/products/"
+                    }
+                },
+                {
+                    "name": "Guest tries Orders → 403",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/orders/"
+                    }
+                },
+                {
+                    "name": "Non-admin tries Access Rules → 403",
+                    "request": {
+                        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/access/rules/"
+                    }
+                }
+            ]
+        }
+    ]
+}
